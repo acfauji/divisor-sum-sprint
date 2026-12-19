@@ -69,7 +69,17 @@ def _rho(n):
             while k and g == 1:
                 ys = y
                 lim = m if k > m else k
-                for _ in range(lim):
+                full = lim >> 2
+                for _ in range(full):
+                    y = (y * y + c) % n
+                    q = q * (x - y)
+                    y = (y * y + c) % n
+                    q = q * (x - y)
+                    y = (y * y + c) % n
+                    q = q * (x - y)
+                    y = (y * y + c) % n
+                    q = q * (x - y) % n
+                for _ in range(lim & 3):
                     y = (y * y + c) % n
                     q = q * (x - y) % n
                 g = gcd(q, n)
@@ -103,6 +113,12 @@ def _factor(n, out):
         return
     r = isqrt(n)
     if r * r == n:
+        _factor(r, out)
+        _factor(r, out)
+        return
+    r = round(n ** (1 / 3))
+    if r * r * r == n:
+        _factor(r, out)
         _factor(r, out)
         _factor(r, out)
         return
